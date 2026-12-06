@@ -27,6 +27,7 @@ jobs:
         run: |
           cat .source-archive/part-* | base64 -d > /tmp/questify-source.zip
           unzip -oq /tmp/questify-source.zip -d .
+          git restore --source=HEAD -- .github/workflows/pages.yml
           rm -rf .source-archive
           git add -A
           if ! git diff --cached --quiet; then
